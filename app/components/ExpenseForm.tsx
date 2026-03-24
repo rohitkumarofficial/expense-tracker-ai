@@ -78,7 +78,7 @@ export function ExpenseForm({ onSubmit, onCancel, initial }: ExpenseFormProps) {
           error={errors.date}
         />
         <Input
-          label="Amount ($)"
+          label="Amount (₹)"
           type="number"
           step="0.01"
           min="0.01"

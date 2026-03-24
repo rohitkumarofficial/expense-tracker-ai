@@ -112,7 +112,7 @@ export function Charts({ expenses }: ChartsProps) {
           <BarChart data={barData} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
             <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-            <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `$${v}`} />
+            <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `₹${v}`} />
             <Tooltip content={<CustomBarTooltip />} />
             <Bar dataKey="amount" fill="#6366f1" radius={[4, 4, 0, 0]} />
           </BarChart>
