@@ -3,18 +3,20 @@
 import React, { useState } from 'react';
 import { useExpenses } from '../hooks/useExpenses';
 import { Expense, ExpenseFilters } from '../types';
-import { filterExpenses, exportToCSV } from '../lib/utils';
+import { filterExpenses } from '../lib/utils';
 import { SummaryCards } from './SummaryCards';
 import { Charts } from './Charts';
 import { ExpenseFiltersBar } from './ExpenseFilters';
 import { ExpenseList } from './ExpenseList';
 import { ExpenseForm } from './ExpenseForm';
+import { ExportModal } from './ExportModal';
 import { Modal } from './ui/Modal';
 import { Button } from './ui/Button';
 
 export function AppShell() {
   const { expenses, hydrated, addExpense, updateExpense, deleteExpense, loadSample } = useExpenses();
   const [modalOpen, setModalOpen] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
   const [editTarget, setEditTarget] = useState<Expense | null>(null);
   const [filters, setFilters] = useState<ExpenseFilters>({
     search: '',
@@ -76,13 +78,13 @@ export function AppShell() {
             <Button
               variant="secondary"
               size="sm"
-              onClick={() => exportToCSV(filtered)}
-              disabled={filtered.length === 0}
+              onClick={() => setExportOpen(true)}
+              disabled={expenses.length === 0}
             >
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
-              <span className="hidden sm:inline">Export CSV</span>
+              <span className="hidden sm:inline">Export Data</span>
             </Button>
             <Button size="sm" onClick={openAdd}>
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -144,6 +146,12 @@ export function AppShell() {
           initial={editTarget ?? undefined}
         />
       </Modal>
+
+      <ExportModal
+        open={exportOpen}
+        onClose={() => setExportOpen(false)}
+        expenses={expenses}
+      />
     </div>
   );
 }
